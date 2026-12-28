@@ -19,6 +19,7 @@ def pytest_configure(config: pytest.Config) -> None:
     config.addinivalue_line("markers", "mysql: mysql database tests")
     config.addinivalue_line("markers", "psycopg: psycopg postgresql driver tests")
     config.addinivalue_line("markers", "mongodb: mongodb database tests")
+    config.addinivalue_line("markers", "redis: redis tests")
     config.addinivalue_line("markers", "no_leaks: detect asyncio task leaks")
 
 
@@ -26,6 +27,7 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption("--postgres-url", action="store", help="postgresql database URL")
     parser.addoption("--mysql-url", action="store", help="mysql database URL")
     parser.addoption("--mongodb-url", action="store", help="mongodb database URL")
+    parser.addoption("--redis-url", action="store", help="redis URL")
     parser.addoption("--wait-delay", action="store", default=0.1, type=float, help="wait delay in seconds")
 
 

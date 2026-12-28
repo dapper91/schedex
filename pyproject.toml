@@ -55,6 +55,9 @@ opentelemetry = [
 pymongo = [
     "pymongo>=4.18.1",
 ]
+redis = [
+    "redis>=6.0.0",
+]
 
 [dependency-groups]
 dev = [
@@ -69,6 +72,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "pyleak>=0.2.0",
     "opentelemetry-sdk>=1.44.0",
+    "redis>=6.0.0",
 ]
 linters = [
     "pre-commit>=4.6.2",

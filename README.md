@@ -30,6 +30,7 @@ pip3 install schedex
 - **psycopg**: [psycopg](https://www.psycopg.org/psycopg3/docs/) backed scheduler and event broker (through LISTEN/NOTIFY mechanism)
 - **asyncmy**: mysql([asyncmy](https://github.com/long2ice/asyncmy)) backed scheduler
 - **pymongo**: mongodb([pymongo](https://pymongo.readthedocs.io/en/stable/index.html)) backed scheduler
+- **redis**: [redis](https://redis.io/) backed event bus (through pub/sub mechanism)
 - **opentelemetry**: telemetry compatible with [opentelemetry](https://opentelemetry.io/) standard
 - **dishka**: dependency injection with [dishka](https://dishka.readthedocs.io/) library
 

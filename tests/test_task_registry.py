@@ -88,3 +88,38 @@ def test_task_registry_task_params_mixed() -> None:
             "kwargs": {"string": "text"},
         }
     )
+
+
+def test_task_registry_include_task_registry() -> None:
+    registry = sx.TaskRegistry()
+    other_registry = sx.TaskRegistry()
+
+    @other_registry.task("task_name")
+    async def function(context: sx.Context[Any, Any]) -> None:
+        pass
+
+    registry.include_task_registry(other_registry)
+
+    task = registry.get("task_name")
+    assert task is not None
+    assert task.name == "task_name"
+
+
+def test_task_registry_include_task_registry_duplicate_names() -> None:
+    registry = sx.TaskRegistry()
+    other_registry = sx.TaskRegistry()
+
+    @registry.task("task_name")
+    async def first_function(context: sx.Context[Any, Any]) -> None:
+        pass
+
+    @other_registry.task("task_name")
+    async def second_function(context: sx.Context[Any, Any]) -> None:
+        pass
+
+    with pytest.warns(UserWarning, match="task with name 'task_name' already registered"):
+        registry.include_task_registry(other_registry)
+
+    task = registry.get("task_name")
+    assert task is not None
+    assert task is other_registry.get("task_name")

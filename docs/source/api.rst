@@ -133,6 +133,15 @@ SqlAlchemy
 .. autoclass:: SqlAlchemyLeasingTaskLock
 
 
+Psycopg
+~~~~~~~
+
+.. currentmodule:: schedex.contrib.psycopg
+
+.. autoclass:: PsycopgEventSender
+.. autoclass:: PsycopgEventReceiver
+
+
 PyMongo
 ~~~~~~~
 
@@ -155,6 +164,15 @@ PyMongo
 .. autoclass:: Job
 .. autoclass:: Task
 .. autofunction:: create_schema
+
+
+Redis
+~~~~~
+
+.. currentmodule:: schedex.contrib.redis
+
+.. autoclass:: RedisEventSender
+.. autoclass:: RedisEventReceiver
 
 
 Opentelemetry
