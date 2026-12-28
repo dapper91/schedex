@@ -61,6 +61,14 @@ _______
     pytest --cov=schedex -m "mongodb" --mongodb-url "mongodb://$DB_USER:$DB_PASSWORD@localhost:27017/?replicaSet=rs0"
     docker compose --project-directory "$DOCKER_COMPOSE_PROJECT_PATH" down
 
+- Run redis integration tests
+
+.. code-block:: console
+
+    docker compose --project-directory "$DOCKER_COMPOSE_PROJECT_PATH" up -d redis --wait
+    pytest --cov=schedex -m "redis" --redis-url "redis://localhost:6379/0"
+    docker compose --project-directory "$DOCKER_COMPOSE_PROJECT_PATH" down
+
 
 Documentation
 _____________

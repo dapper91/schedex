@@ -44,6 +44,19 @@ services:
       retries: 5
       start_period: 5s
 
+  redis:
+    image: redis:8-alpine
+    tmpfs:
+      /data:rw
+    ports:
+      - 6379:6379
+    healthcheck:
+      test: redis-cli ping
+      interval: 5s
+      timeout: 2s
+      retries: 5
+      start_period: 5s
+
   mongodb:
     image: mongo:8.2.7-noble
     environment:

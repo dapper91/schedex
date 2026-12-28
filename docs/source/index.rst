@@ -68,6 +68,7 @@ Quickstart
 
     sqlalchemy.rst
     mongodb.rst
+    redis.rst
     di.rst
     telemetry.rst
 

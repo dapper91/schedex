@@ -41,7 +41,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
-        run: pip install --group dev -e ".[asyncmy,cron,dishka,opentelemetry,psycopg,sqlalchemy,pymongo]"
+        run: pip install --group dev -e ".[asyncmy,cron,dishka,opentelemetry,psycopg,sqlalchemy,pymongo,redis]"
 
       - name: Run unit tests
         env:
@@ -81,6 +81,16 @@ jobs:
           export `cat "$DOCKER_COMPOSE_PROJECT_PATH/.env" | xargs`
           pytest --cov=schedex -m "mongodb" --mongodb-url "mongodb://$DB_USER:$DB_PASSWORD@localhost:27017/?replicaSet=rs0"
       - name: Destroy mongodb tests deps
+        if: always()
+        run: docker compose --project-directory "$DOCKER_COMPOSE_PROJECT_PATH" down
+
+      - name: Init redis tests deps
+        run: docker compose --project-directory "$DOCKER_COMPOSE_PROJECT_PATH" up --quiet-pull -d redis --wait
+      - name: Run redis integration tests
+        env:
+          COVERAGE_FILE: coverage/redis.dat
+        run: pytest --cov=schedex -m "redis" --redis-url "redis://localhost:6379/0"
+      - name: Destroy redis tests deps
         if: always()
         run: docker compose --project-directory "$DOCKER_COMPOSE_PROJECT_PATH" down
 

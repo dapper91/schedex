@@ -178,6 +178,19 @@ class TaskRegistry[StT, LkT: TaskLock]:
 
         return decorator
 
+    def include_task_registry(self, registry: "TaskRegistry[StT, LkT]") -> None:
+        """
+        Adds all tasks from the other registry to the current one.
+
+        :param registry: registry to add tasks from
+        """
+
+        for task_name, task in registry._tasks.items():
+            if task_name in self._tasks:
+                warnings.warn(f"task with name '{task_name}' already registered", stacklevel=1)
+
+            self._tasks[task_name] = task
+
     def get(self, name: str) -> Optional[Task[Context[StT, LkT], Any, Any]]:
         """
         Returns a task from the registry by name
